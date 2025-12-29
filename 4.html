@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>風的形成 - 互動教學網頁</title>
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --kw-pressure: #d35400; /* 氣壓-橘 */
+            --kw-wind: #27ae60;     /* 風速-綠 */
+            --kw-direction: #2980b9; /* 風向-藍 */
+            --kw-rotation: #8e44ad;  /* 自轉-紫 */
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --incorrect-bg: #f8d7da;
+            --incorrect-border: #dc3545;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            line-height: 1.8;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 { text-align: center; color: var(--primary-blue); margin-bottom: 30px; }
+        h2 { border-left: 6px solid var(--primary-blue); padding-left: 15px; color: #2c3e50; margin-top: 40px; }
+
+        /* 關鍵字顏色 */
+        .k-p { color: var(--kw-pressure); font-weight: bold; }
+        .k-w { color: var(--kw-wind); font-weight: bold; }
+        .k-d { color: var(--kw-direction); font-weight: bold; }
+        .k-r { color: var(--kw-rotation); font-weight: bold; }
+
+        /* 第一段照片排版：同樣大小 */
+        .img-row {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .img-row div {
+            flex: 1;
+            text-align: center;
+        }
+        .img-row img {
+            width: 100%;
+            height: 250px; /* 固定高度使大小一致 */
+            object-fit: contain; /* 確保圖片不失真 */
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        /* 二三段並排排版 */
+        .flex-row {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+        .text-part { flex: 2; }
+        .side-img { flex: 1; text-align: center; }
+        .side-img img { width: 100%; border-radius: 8px; border: 1px solid #ddd; }
+
+        /* 互動練習樣式 */
+        .quiz-section { margin-top: 50px; border-top: 2px dashed #ccc; padding-top: 30px; }
+        .q-item { margin-bottom: 25px; padding: 25px; border: 2px solid #eee; border-radius: 10px; background: #fff; }
+        .correct { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; }
+        .incorrect { background-color: var(--incorrect-bg) !important; border-color: var(--incorrect-border) !important; }
+        .feedback { margin-top: 15px; font-weight: bold; display: none; }
+        
+        button { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .check-btn { background: var(--primary-blue); color: white; }
+        .check-btn:disabled { background: #ccc; cursor: not-allowed; }
+        .retry-btn { background: #e67e22; color: white; margin-left: 10px; display: none; }
+
+        /* 頁尾導覽 */
+        .nav-footer { display: flex; justify-content: space-between; margin-top: 50px; }
+        .nav-link { padding: 12px 30px; text-decoration: none; border-radius: 30px; font-weight: bold; }
+        .prev { background: #95a5a6; color: white; }
+        .next { background: #27ae60; color: white; }
+        .next.disabled { background: #ccc !important; pointer-events: none; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>主題：風的形成</h1>
+
+    <div class="content-box">
+        <p>天氣圖上將同一水平高度的相同氣壓值之地點連結起來，畫出的曲線稱為<span class="k-p">等壓線</span>。</p>
+        <p>天氣圖上等壓線的<span class="k-w">疏密程度</span>，可以推測風速大小。等壓線較<span class="k-w">密集</span>地區，因為單位距離內氣壓變化較大，空氣流動的速度較快，<span class="k-w">風速也較大</span>。</p>
+        <p>天氣圖上，等壓線值向內遞減的封閉曲線中心，為<span class="k-p">低氣壓中心</span>，以紅色「<span style="color:red">L</span>」表示；等壓線值向內遞增的封閉曲線中心，為<span class="k-p">高氣壓中心</span>，以藍色「<span style="color:blue">H</span>」表示。</p>
+        <p>地面的風從氣壓<span class="k-p">高</span>的地方吹向氣壓<span class="k-p">低</span>的地方，風吹來的方向即為<span class="k-d">風向</span>，例如：風由東方吹來，即為<span class="k-d">東風</span>。</p>
+        <p>受到<span class="k-r">地球自轉效應</span>與近地面的地表摩擦力的影響，導致風在北半球有<span class="k-r">向右偏轉</span>的現象。</p>
+        
+        <div class="img-row">
+            <div><img src="10.png" alt="風向標示意圖"><p><small>圖 10.png</small></p></div>
+            <div><img src="11.png" alt="地球自轉與偏向圖"><p><small>圖 11.png</small></p></div>
+        </div>
+    </div>
+
+    <div class="flex-row">
+        <div class="text-part">
+            <h2>北半球高氣壓 (H)</h2>
+            <ul>
+                <li>1. <strong>地面風向</strong>：空氣由高壓中心以<span class="k-d">順時針</span>方向外吹。</li>
+                <li>2. <strong>氣壓中心</strong>：高空空氣<span class="k-p">下沉</span>，形成<span class="k-p">晴朗、穩定</span>的天氣。</li>
+                <li>3. <strong>台灣天氣影響</strong>：
+                    <ul>
+                        <li>夏季：受太平洋暖氣團影響，天氣<span class="k-p">炎熱、晴朗</span>。</li>
+                        <li>冬季：受西伯利亞冷氣團影響，天氣<span class="k-p">寒冷、乾燥</span>。</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="side-img">
+            <img src="12.png" alt="高氣壓示意圖">
+            <p><small>圖 12.png</small></p>
+        </div>
+    </div>
+
+    <div class="flex-row">
+        <div class="text-part">
+            <h2>北半球低氣壓 (L)</h2>
+            <ul>
+                <li>1. <strong>地面風向</strong>：空氣向低壓中心以<span class="k-d">逆時針</span>方向吹入。</li>
+                <li>2. <strong>氣壓中心</strong>：空氣<span class="k-p">上升</span>，形成<span class="k-p">多雲雨</span>天氣。</li>
+                <li>3. <strong>台灣天氣影響</strong>：冬季冷鋒、春末夏初的<span class="k-p">滯留鋒</span>、夏秋的<span class="k-p">颱風</span>，皆會造成降雨明顯的天氣。</li>
+            </ul>
+        </div>
+        <div class="side-img">
+            <img src="9.png" alt="低氣壓示意圖">
+            <p><small>圖 9.png</small></p>
+        </div>
+    </div>
+
+    <div class="quiz-section">
+        <h2>互動挑戰</h2>
+
+        <div class="q-item" id="q1">
+            <p>1. 在天氣圖上，當等壓線愈密集時，代表該地區的風速如何？</p>
+            <input type="radio" name="q1" value="A"> A. 風速較大<br>
+            <input type="radio" name="q1" value="B"> B. 風速較小
+            <div class="feedback"></div>
+            <button onclick="checkQ1()" id="btn-q1" class="check-btn" disabled>檢查答案</button>
+            <button onclick="retry(1)" class="retry-btn" id="retry-1">重做本題</button>
+        </div>
+
+        <div class="q-item" id="q2">
+            <p>2. 若風由西方吹向東方，則該風向稱為？</p>
+            答：<input type="text" id="ans-q2" placeholder="請輸入兩字">
+            <div class="feedback"></div>
+            <button onclick="checkQ2()" id="btn-q2" class="check-btn" disabled>檢查答案</button>
+            <button onclick="retry(2)" class="retry-btn" id="retry-2">重做本題</button>
+        </div>
+
+        <div class="q-item" id="q3">
+            <p>3. 北半球的高氣壓中心，其地面氣流的旋轉方向為？</p>
+            <select id="ans-q3">
+                <option value="">--請選擇--</option>
+                <option value="A">順時針方向向外吹</option>
+                <option value="B">逆時針方向向內吹</option>
+            </select>
+            <div class="feedback"></div>
+            <button onclick="checkQ3()" id="btn-q3" class="check-btn" disabled>檢查答案</button>
+            <button onclick="retry(3)" class="retry-btn" id="retry-3">重做本題</button>
+        </div>
+
+        <div class="q-item" id="q4">
+            <p>4. 颱風屬於低氣壓系統，其中心空氣向上流動，因此常形成多雲雨天氣。</p>
+            <input type="radio" name="q4" value="T"> 正確<br>
+            <input type="radio" name="q4" value="F"> 錯誤
+            <div class="feedback"></div>
+            <button onclick="checkQ4()" id="btn-q4" class="check-btn" disabled>檢查答案</button>
+            <button onclick="retry(4)" class="retry-btn" id="retry-4">重做本題</button>
+        </div>
+    </div>
+
+    <div class="nav-footer">
+        <a href="3.html" class="nav-link prev">← 上一頁</a>
+        <a href="./5.html" id="next-page" class="nav-link next disabled">下一頁 →</a>
+    </div>
+</div>
+
+<script>
+    const solved = { q1: false, q2: false, q3: false, q4: false };
+
+    // 監聽各題輸入以啟用按鈕
+    document.addEventListener('input', () => {
+        document.getElementById('btn-q1').disabled = !document.querySelector('input[name="q1"]:checked');
+        document.getElementById('btn-q2').disabled = document.getElementById('ans-q2').value.trim() === "";
+        document.getElementById('btn-q3').disabled = document.getElementById('ans-q3').value === "";
+        document.getElementById('btn-q4').disabled = !document.querySelector('input[name="q4"]:checked');
+    });
+
+    function setRes(id, isCorrect, msg) {
+        const item = document.getElementById('q' + id);
+        const fb = item.querySelector('.feedback');
+        const btn = document.getElementById('btn-q' + id);
+        const retryBtn = document.getElementById('retry-' + id);
+
+        item.className = 'q-item ' + (isCorrect ? 'correct' : 'incorrect');
+        fb.innerText = msg;
+        fb.style.display = 'block';
+        btn.disabled = true;
+
+        if (isCorrect) {
+            solved['q' + id] = true;
+            retryBtn.style.display = 'none';
+        } else {
+            retryBtn.style.display = 'inline-block';
+        }
+        checkAll();
+    }
+
+    function retry(id) {
+        const item = document.getElementById('q' + id);
+        item.className = 'q-item';
+        item.querySelector('.feedback').style.display = 'none';
+        document.getElementById('retry-' + id).style.display = 'none';
+        
+        if(id === 1) document.querySelectorAll('input[name="q1"]').forEach(r => r.checked = false);
+        if(id === 2) document.getElementById('ans-q2').value = "";
+        if(id === 3) document.getElementById('ans-q3').value = "";
+        if(id === 4) document.querySelectorAll('input[name="q4"]').forEach(r => r.checked = false);
+    }
+
+    function checkQ1() {
+        const val = document.querySelector('input[name="q1"]:checked').value;
+        val === 'A' ? setRes(1, true, "正確！等壓線越密集代表單位距離壓差大，風速越快。") : setRes(1, false, "錯誤，請再讀一遍等壓線的敘述。");
+    }
+
+    function checkQ2() {
+        const val = document.getElementById('ans-q2').value.trim();
+        val === '西風' ? setRes(2, true, "正確！風吹來的方向即為風向。") : setRes(2, false, "錯誤，風向是看「風吹來」的方向喔。");
+    }
+
+    function checkQ3() {
+        const val = document.getElementById('ans-q3').value;
+        val === 'A' ? setRes(3, true, "正確！北半球高壓氣流順時針向外輻散。") : setRes(3, false, "錯誤，高氣壓是向外吹的。");
+    }
+
+    function checkQ4() {
+        const val = document.querySelector('input[name="q4"]:checked').value;
+        val === 'T' ? setRes(4, true, "正確！低壓中心氣流上升降溫，容易飽和成雲雨。") : setRes(4, false, "錯誤，低壓中心氣流是上升的。");
+    }
+
+    function checkAll() {
+        if (Object.values(solved).every(v => v === true)) {
+            document.getElementById('next-page').classList.remove('disabled');
+        }
+    }
+</script>
+
+</body>
+</html>

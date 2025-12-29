@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大氣與天氣現象 - 討論與提交</title>
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --accent-green: #27ae60;
+            --hint-color: #6c757d;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            line-height: 1.8;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 { text-align: center; color: var(--primary-blue); margin-bottom: 30px; border-bottom: 2px solid var(--primary-blue); padding-bottom: 10px; }
+        
+        /* 學生資訊 */
+        .student-info {
+            display: flex;
+            gap: 20px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid #dee2e6;
+        }
+        .input-group { flex: 1; display: flex; flex-direction: column; }
+        .input-group label { font-weight: bold; margin-bottom: 5px; }
+        .input-group input { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+
+        /* 問題區塊 */
+        .question-box {
+            margin-bottom: 35px;
+            padding: 25px;
+            border-left: 5px solid var(--primary-blue);
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-radius: 0 10px 10px 0;
+        }
+        .question-text { font-size: 1.1em; font-weight: bold; color: #2c3e50; margin-bottom: 12px; }
+        .hint { font-size: 0.9em; color: var(--hint-color); background: #f1f3f5; padding: 12px; border-radius: 8px; margin-bottom: 15px; }
+        .hint::before { content: "💡 思考方向："; font-weight: bold; color: var(--accent-green); }
+        
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        textarea:focus { border-color: var(--primary-blue); outline: none; box-shadow: 0 0 5px rgba(0,86,179,0.2); }
+
+        /* 提交按鈕 */
+        .action-area { text-align: center; margin-top: 50px; padding-bottom: 30px; }
+        .submit-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 18px 60px;
+            border: none;
+            border-radius: 35px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,86,179,0.3);
+        }
+        .submit-btn:disabled { background-color: #bdc3c7; cursor: not-allowed; box-shadow: none; transform: none; }
+        .submit-btn:hover:not(:disabled) { background-color: #004494; transform: translateY(-3px); }
+
+        #status-msg { margin-top: 20px; font-weight: bold; font-size: 1.1em; display: none; }
+
+        /* 上一頁按鈕 */
+        .prev-link { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #7f8c8d; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="3.html" class="prev-link">← 返回上一頁</a>
+    <h1>大氣與天氣現象：討論與提交</h1>
+
+    <div class="student-info">
+        <div class="input-group">
+            <label>班級</label>
+            <input type="text" id="class-name" placeholder="例如：801" class="required-input">
+        </div>
+        <div class="input-group">
+            <label>座號</label>
+            <input type="number" id="seat-num" placeholder="01" class="required-input">
+        </div>
+        <div class="input-group">
+            <label>姓名</label>
+            <input type="text" id="student-name" placeholder="請輸入姓名" class="required-input">
+        </div>
+    </div>
+
+    <div class="question-box">
+        <div class="question-text">問題 A：「如果地球沒有大氣層，你覺得白天和夜晚的溫度會發生什麼變化？為什麼？」</div>
+        <div class="hint">思考溫室效應與大氣對太陽輻射的調節作用。</div>
+        <textarea id="ans-a" class="required-input" placeholder="請在此輸入答案..."></textarea>
+    </div>
+
+    <div class="question-box">
+        <div class="question-text">問題 B：「如果臭氧層變薄，對生物可能造成哪些影響？」</div>
+        <div class="hint">從臭氧層吸收「紫外線」的功能切入。</div>
+        <textarea id="ans-b" class="required-input" placeholder="請在此輸入答案..."></textarea>
+    </div>
+
+    <div class="question-box">
+        <div class="question-text">問題 C：「如果空氣很潮濕，但沒有上升運動，會不會下雨？請解釋。」</div>
+        <div class="hint">水氣凝結需要降溫，思考空氣塊上升降溫與降雨的關係。</div>
+        <textarea id="ans-c" class="required-input" placeholder="請在此輸入答案..."></textarea>
+    </div>
+
+    <div class="question-box">
+        <div class="question-text">問題 D：「山區迎風坡常下雨、背風坡較乾燥，這和空氣運動有什麼關係？」</div>
+        <div class="hint">思考「地形抬升」使氣流上升與下沉的性質差異。</div>
+        <textarea id="ans-d" class="required-input" placeholder="請在此輸入答案..."></textarea>
+    </div>
+
+    <div class="question-box">
+        <div class="question-text">問題 E：「為什麼沿海地區白天常吹海風，晚上常吹陸風？」</div>
+        <div class="hint">比較陸地與海洋的「比熱」及由此產生的氣壓高低差異。</div>
+        <textarea id="ans-e" class="required-input" placeholder="請在此輸入答案..."></textarea>
+    </div>
+
+    <div class="question-box">
+        <div class="question-text">問題 F：「如果天氣預報說「受到低氣壓影響」，你預期會是什麼樣的天氣？」</div>
+        <div class="hint">考慮低氣壓中心的氣流流動方向（上升）及水氣變化。</div>
+        <textarea id="ans-f" class="required-input" placeholder="請在此輸入答案..."></textarea>
+    </div>
+
+    <div class="question-box">
+        <div class="question-text">問題 G：「冬天常出現大陸冷高壓，這會對台灣的天氣造成哪些影響？」</div>
+        <div class="hint">從東北季風、冷氣團性質及地形對降雨分佈的影響思考。</div>
+        <textarea id="ans-g" class="required-input" placeholder="請在此輸入答案..."></textarea>
+    </div>
+
+    <div class="action-area">
+        <button id="submit-btn" class="submit-btn" disabled onclick="uploadToSheet()">提交答案至老師雲端</button>
+        <div id="status-msg"></div>
+    </div>
+</div>
+
+<script>
+    const scriptUrl = 'https://script.google.com/macros/s/AKfycbxC_-TEEObexnDgU1it-WoPen1HU3n2LkugECkCtf7zo1gTpW34YdwnFGO5j517EDst/exec';
+
+    // 即時檢查所有欄位是否已完成
+    document.addEventListener('input', () => {
+        const inputs = document.querySelectorAll('.required-input');
+        const allFilled = Array.from(inputs).every(el => el.value.trim() !== "");
+        document.getElementById('submit-btn').disabled = !allFilled;
+    });
+
+    function uploadToSheet() {
+        const btn = document.getElementById('submit-btn');
+        const msg = document.getElementById('status-msg');
+        
+        btn.disabled = true;
+        btn.innerText = "資料上傳中，請稍候...";
+        msg.style.display = "none";
+
+        const payload = {
+            className: document.getElementById('class-name').value,
+            seatNum: document.getElementById('seat-num').value,
+            studentName: document.getElementById('student-name').value,
+            ansA: document.getElementById('ans-a').value,
+            ansB: document.getElementById('ans-b').value,
+            ansC: document.getElementById('ans-c').value,
+            ansD: document.getElementById('ans-d').value,
+            ansE: document.getElementById('ans-e').value,
+            ansF: document.getElementById('ans-f').value,
+            ansG: document.getElementById('ans-g').value
+        };
+
+        // 使用 fetch 發送 POST 請求
+        fetch(scriptUrl, {
+            method: 'POST',
+            mode: 'no-cors', // 配合 GAS 的跨網域設置
+            cache: 'no-cache',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            msg.style.display = "block";
+            msg.style.color = "#27ae60";
+            msg.innerText = "✅ 恭喜！資料已成功傳送到老師的試算表。";
+            btn.innerText = "完成提交";
+            // 提交成功後鎖定所有輸入
+            document.querySelectorAll('.required-input').forEach(el => el.disabled = true);
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            msg.style.display = "block";
+            msg.style.color = "#e74c3c";
+            msg.innerText = "❌ 提交失敗，請檢查網路連線後重試。";
+            btn.disabled = false;
+            btn.innerText = "重新提交";
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大氣層的介紹 - 互動學習</title>
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --kw-troposphere: #d35400; /* 對流層-橙 */
+            --kw-stratosphere: #2980b9; /* 平流層-藍 */
+            --kw-mesosphere: #27ae60; /* 中氣層-綠 */
+            --kw-thermosphere: #8e44ad; /* 增溫層-紫 */
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --incorrect-bg: #f8d7da;
+            --incorrect-border: #dc3545;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            background-color: #f0f2f5;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 { text-align: center; color: var(--primary-blue); margin-bottom: 30px; }
+        h2 { border-left: 8px solid var(--primary-blue); padding-left: 15px; color: #333; }
+
+        /* 教學排版 */
+        .content-section {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            align-items: flex-start;
+        }
+
+        .text-content { flex: 2; }
+        .image-content { flex: 1; text-align: center; }
+        .image-content img { width: 100%; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+        /* 關鍵字顏色 */
+        .t1 { color: var(--kw-troposphere); font-weight: bold; }
+        .t2 { color: var(--kw-stratosphere); font-weight: bold; }
+        .t3 { color: var(--kw-mesosphere); font-weight: bold; }
+        .t4 { color: var(--kw-thermosphere); font-weight: bold; }
+
+        /* 互動題樣式 */
+        .quiz-area {
+            background: #fafafa;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .question-card {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            background: white;
+            transition: 0.3s ease;
+        }
+
+        .correct { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: #155724; }
+        .incorrect { background-color: var(--incorrect-bg) !important; border-color: var(--incorrect-border) !important; color: #721c24; }
+
+        .feedback { margin-top: 10px; font-weight: bold; display: none; }
+        
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+
+        .check-btn { background: var(--primary-blue); color: white; margin-top: 15px; }
+        .check-btn:disabled { background: #ccc; cursor: not-allowed; }
+        .retry-btn { background: #6c757d; color: white; margin-left: 10px; display: none; }
+
+        /* 導覽按鈕 */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+        }
+
+        .nav-link {
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .prev-page { background: #dee2e6; color: #495057; }
+        .next-page { background: #28a745; color: white; }
+        .next-page.disabled { background: #ccc; pointer-events: none; opacity: 0.6; }
+
+        input[type="text"] { padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        select { padding: 8px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>大氣層的介紹</h1>
+
+    <div class="content-section">
+        <div class="text-content">
+            <h2>大氣層的分類-溫度變化</h2>
+            <p>隨著高度增加，大氣溫度也有不同的變化趨勢，自地表向上依序可分為對流層、平流層、中氣層及增溫層四層。</p>
+            
+            <p><strong>一、<span class="t1">對流層</span></strong><br>
+            1. 溫度隨高度升高而<span class="t1">降低</span>，平均每上升1公里，氣溫下降約 <span class="t1">6.5℃</span>。<br>
+            2. 空氣<span class="t1">對流旺盛</span>，水氣多集中於此，造成常見的<span class="t1">天氣現象</span>。<br>
+            3. 厚度平均約 11-12公里，但會隨地點和季節變化。<br>
+            4. <span class="t1">低緯度（赤道附近）最厚</span>，可達17-18公里；緯度越低對流層越高，因為接收更多太陽能，地表加熱更強。
+            </p>
+
+            <p><strong>二、<span class="t2">平流層</span></strong><br>
+            1. 溫度隨高度升高而<span class="t2">升高</span>。<br>
+            2. 空氣多水平運動，長程客機為了航行平穩，會飛行在此層底部。<br>
+            3. 離地表約20-30公里處有<span class="t2">臭氧層</span>，可吸收<span class="t2">紫外線</span>。<br>
+            4. 厚度大約在10公里至50公里之間。
+            </p>
+
+            <p><strong>三、<span class="t3">中氣層</span></strong><br>
+            1. 溫度隨高度升高而<span class="t3">降低</span>。<br>
+            2. 大氣中<span class="t3">最低的溫度</span>出現在此層。<br>
+            3. <span class="t3">流星</span>大多會在此層燃燒殆盡。
+            </p>
+
+            <p><strong>四、<span class="t4">增溫層</span></strong><br>
+            1. 溫度隨高度升高而<span class="t4">升高</span>。<br>
+            2. 太陽風與氣體原子碰撞產生能量釋放，在此層形成美麗的<span class="t4">極光</span>。
+            </p>
+        </div>
+        <div class="image-content">
+            <img src="2.png" alt="大氣層結構圖">
+            <p><small>(圖 2.png)</small></p>
+        </div>
+    </div>
+
+    <div class="quiz-area">
+        <h3>觀念挑戰賽</h3>
+
+        <div class="question-card" id="q1">
+            <p><strong>1. 關於對流層厚度的敘述，下列何者正確？</strong></p>
+            <input type="radio" name="q1" value="a"> A. 高緯度（兩極）最厚<br>
+            <input type="radio" name="q1" value="b"> B. 低緯度（赤道）最厚，可達17-18公里<br>
+            <input type="radio" name="q1" value="c"> C. 冬季通常比夏季厚
+            <div class="feedback"></div>
+            <button onclick="checkQ1()" id="btn-q1" class="check-btn" disabled>檢查答案</button>
+            <button onclick="retry(1)" class="retry-btn" id="retry-1">重做本題</button>
+        </div>
+
+        <div class="question-card" id="q2">
+            <p><strong>2. 臭氧層位於大氣層的哪一層，可以吸收紫外線保護地球？</strong></p>
+            答案：<input type="text" id="ans-q2" placeholder="請輸入分層名稱">
+            <div class="feedback"></div>
+            <button onclick="checkQ2()" id="btn-q2" class="check-btn" disabled>檢查答案</button>
+            <button onclick="retry(2)" class="retry-btn" id="retry-2">重做本題</button>
+        </div>
+
+        <div class="question-card" id="q3">
+            <p><strong>3. 大氣中溫度隨高度增加而「降低」的分層有哪些？（請選擇組合）</strong></p>
+            <select id="ans-q3">
+                <option value="">--請選擇--</option>
+                <option value="error">平流層、增溫層</option>
+                <option value="correct">對流層、中氣層</option>
+                <option value="error2">對流層、平流層</option>
+            </select>
+            <div class="feedback"></div>
+            <button onclick="checkQ3()" id="btn-q3" class="check-btn" disabled>檢查答案</button>
+            <button onclick="retry(3)" class="retry-btn" id="retry-3">重做本題</button>
+        </div>
+
+        <div class="question-card" id="q4">
+            <p><strong>4. 極光現象主要發生在大氣層的最外層「增溫層」中，這句話是否正確？</strong></p>
+            <input type="radio" name="q4" value="yes"> 是，正確<br>
+            <input type="radio" name="q4" value="no"> 否，應在中氣層
+            <div class="feedback"></div>
+            <button onclick="checkQ4()" id="btn-q4" class="check-btn" disabled>檢查答案</button>
+            <button onclick="retry(4)" class="retry-btn" id="retry-4">重做本題</button>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="index.html" class="nav-link prev-page">← 上一頁</a>
+        <a href="./2.html" id="next-page" class="nav-link next-page disabled">下一頁 →</a>
+    </div>
+</div>
+
+<script>
+    const score = { q1: false, q2: false, q3: false, q4: false };
+
+    // 監聽輸入啟用按鈕
+    document.addEventListener('input', () => {
+        document.getElementById('btn-q1').disabled = !document.querySelector('input[name="q1"]:checked');
+        document.getElementById('btn-q2').disabled = document.getElementById('ans-q2').value.trim() === "";
+        document.getElementById('btn-q3').disabled = document.getElementById('ans-q3').value === "";
+        document.getElementById('btn-q4').disabled = !document.querySelector('input[name="q4"]:checked');
+    });
+
+    function setFeedback(id, isCorrect, text) {
+        const card = document.getElementById('q' + id);
+        const fb = card.querySelector('.feedback');
+        const btn = document.getElementById('btn-q' + id);
+        const retryBtn = document.getElementById('retry-' + id);
+
+        card.className = 'question-card ' + (isCorrect ? 'correct' : 'incorrect');
+        fb.style.display = 'block';
+        fb.innerText = text;
+        btn.disabled = true;
+        
+        if (isCorrect) {
+            score['q' + id] = true;
+            retryBtn.style.display = 'none';
+        } else {
+            retryBtn.style.display = 'inline-block';
+        }
+        checkUnlock();
+    }
+
+    function retry(id) {
+        const card = document.getElementById('q' + id);
+        card.className = 'question-card';
+        card.querySelector('.feedback').style.display = 'none';
+        document.getElementById('retry-' + id).style.display = 'none';
+        
+        if(id === 1) document.querySelectorAll('input[name="q1"]').forEach(r => r.checked = false);
+        if(id === 2) document.getElementById('ans-q2').value = "";
+        if(id === 3) document.getElementById('ans-q3').value = "";
+        if(id === 4) document.querySelectorAll('input[name="q4"]').forEach(r => r.checked = false);
+    }
+
+    function checkQ1() {
+        const val = document.querySelector('input[name="q1"]:checked').value;
+        val === 'b' ? setFeedback(1, true, "正確！低緯度地區對流強烈，對流層較厚。") : setFeedback(1, false, "錯誤。緯度越低，對流層越高。");
+    }
+
+    function checkQ2() {
+        const val = document.getElementById('ans-q2').value.trim();
+        (val === "平流層") ? setFeedback(2, true, "正確！平流層內的臭氧層是地球的保護傘。") : setFeedback(2, false, "答錯了。請回頭看看「二、平流層」的內容。");
+    }
+
+    function checkQ3() {
+        const val = document.getElementById('ans-q3').value;
+        val === 'correct' ? setFeedback(3, true, "正確！對流層與中氣層的溫度隨高度升高而降低。") : setFeedback(3, false, "答錯了。請觀察各層溫度的變化趨勢。");
+    }
+
+    function checkQ4() {
+        const val = document.querySelector('input[name="q4"]:checked').value;
+        val === 'yes' ? setFeedback(4, true, "正確！極光發生在最高層的增溫層。") : setFeedback(4, false, "錯誤。極光是由太陽風激發增溫層氣體產生的。");
+    }
+
+    function checkUnlock() {
+        if (Object.values(score).every(v => v === true)) {
+            document.getElementById('next-page').classList.remove('disabled');
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天氣現象 - 互動教學</title>
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --kw-solid: #2c3e50;
+            --kw-liquid: #2980b9;
+            --kw-gas: #7f8c8d;
+            --kw-hot: #e67e22;
+            --kw-mountain: #27ae60;
+            --kw-front: #8e44ad;
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --incorrect-bg: #f8d7da;
+            --incorrect-border: #dc3545;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            line-height: 1.8;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 { text-align: center; color: var(--primary-blue); margin-bottom: 30px; }
+        h2 { border-left: 6px solid var(--primary-blue); padding-left: 15px; color: #2c3e50; margin-top: 40px; }
+
+        .content-box { margin-bottom: 40px; }
+        .flex-row { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 30px; }
+        .text-part { flex: 1.5; }
+        .img-part { flex: 1; text-align: center; }
+        .img-part img { width: 100%; border-radius: 8px; border: 1px solid #ddd; }
+        .full-img { text-align: center; margin: 20px 0; }
+        .full-img img { max-width: 80%; border-radius: 8px; border: 1px solid #ddd; }
+
+        /* 關鍵字顏色 */
+        .solid { color: var(--kw-solid); font-weight: bold; }
+        .liquid { color: var(--kw-liquid); font-weight: bold; }
+        .gas { color: var(--kw-gas); font-weight: bold; }
+        .hot { color: var(--kw-hot); font-weight: bold; }
+        .mountain { color: var(--kw-mountain); font-weight: bold; }
+        .front { color: var(--kw-front); font-weight: bold; }
+
+        /* 互動題樣式 */
+        .quiz-section { border-top: 2px solid #eee; padding-top: 30px; }
+        .q-card { margin-bottom: 25px; padding: 25px; border: 2px solid #f0f0f0; border-radius: 10px; background: #fff; }
+        .correct { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; }
+        .incorrect { background-color: var(--incorrect-bg) !important; border-color: var(--incorrect-border) !important; }
+        .feedback { margin-top: 15px; font-weight: bold; display: none; }
+        
+        button { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        .check-btn { background: var(--primary-blue); color: white; }
+        .check-btn:disabled { background: #ccc; cursor: not-allowed; }
+        .retry-btn { background: #e67e22; color: white; margin-left: 10px; display: none; }
+
+        .nav-footer { display: flex; justify-content: space-between; margin-top: 50px; }
+        .btn-link { padding: 12px 30px; text-decoration: none; border-radius: 30px; font-weight: bold; }
+        .prev { background: #95a5a6; color: white; }
+        .next { background: #27ae60; color: white; }
+        .next.disabled { background: #ccc !important; pointer-events: none; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>主題：天氣現象</h1>
+
+    <div class="content-box">
+        <p>
+            天氣是指某一地區短時間內的大氣狀態，發生在對流層中，與當時大氣的溫度、運動及水氣量有著密切關係。常見的天氣現象有雲、雨和風等。<br>
+            <strong>水氣是天氣現象的主角，主要從地表的水蒸發或植物蒸散而來。水氣受氣溫、氣壓影響，呈現不同狀態的<span class="liquid">水循環</span>現象。</strong>
+        </p>
+        
+        
+        <ul>
+            <li>1. <span class="solid">固態 (Solid)</span>： 冰、霜、雪、冰雹。</li>
+            <li>2. <span class="liquid">液態 (Liquid)</span>： 水、雨滴、霧、露、雲。</li>
+            <li>3. <span class="gas">氣態 (Gas)</span>： <span class="gas">水蒸氣</span>（無色無味，看不見）。</li>
+        </ul>
+        <p>一定體積的空氣在一定溫度下，所能容納的最大水氣量固定，當空氣中所含的水氣量達到最大時，稱為<span class="liquid">飽和</span>。<br>
+        溫度愈高，空氣可容納的水氣量愈多。</p>
+        <div class="full-img">
+            <img src="5.png" alt="水循環現象">
+            <p><small>圖 5.png</small></p>
+        </div>
+    </div>
+
+    <h2>天氣現象-雲的形成</h2>
+    <div class="flex-row">
+        <div class="text-part">
+            <p>地表空氣塊上升時，因高空氣壓小使體積膨脹、溫度下降，水氣達到凝結形成雲或冰晶。</p>
+            <p><strong>1. <span class="hot">受熱上升</span></strong></p>
+            <ul>
+                <li>(1) 地表受太陽照射後升溫，附近空氣被加熱。</li>
+                <li>(2) 常見於<span class="hot">午後對流</span>、夏天積雲、雷陣雨。</li>
+            </ul>
+        </div>
+        <div class="img-part">
+            <img src="6.png" alt="受熱上升">
+            <p><small>圖 6.png</small></p>
+        </div>
+    </div>
+
+    <div class="flex-row">
+        <div class="text-part">
+            <p><strong>2. <span class="mountain">地形抬升</span></strong></p>
+            <ul>
+                <li>(1) 氣流遇到山脈被迫向上爬升。</li>
+                <li>(2) <span class="mountain">迎風面</span>形成多雨；<span class="mountain">背風面</span>空氣下沉而乾燥。</li>
+                <li>(3) 冬天東北季風：基隆、宜蘭為迎風面（溼冷）；中南部為背風面（乾冷）。</li>
+                <li>(4) 新竹利用<span class="mountain">九降風</span>(背風面)製作米粉；恆春利用<span class="mountain">落山風</span>(背風面)種植洋蔥。</li>
+            </ul>
+        </div>
+        <div class="img-part">
+            <img src="7.png" alt="地形抬升">
+            <p><small>圖 7.png</small></p>
+        </div>
+    </div>
+
+    <div class="flex-row">
+        <div class="text-part">
+            <p><strong>3. <span class="front">鋒面抬升</span></strong></p>
+            <ul>
+                <li>(1) 密度大的冷空氣在下，暖空氣被抬升，形成降雨。</li>
+                <li>(2) 常見於<span class="front">梅雨滯留鋒</span>、冷鋒、暖鋒。</li>
+            </ul>
+        </div>
+        <div class="img-part">
+            <img src="8.png" alt="鋒面抬升">
+            <p><small>圖 8.png</small></p>
+        </div>
+    </div>
+
+    <div class="flex-row">
+        <div class="text-part">
+            <p><strong>4. 低氣壓中心</strong></p>
+            <ul>
+                <li>(1) 中心空氣向上流動，易成雲致雨。</li>
+                <li>(2) 常見於：<span class="primary-blue">颱風中心</span>、低氣壓系統。</li>
+            </ul>
+        </div>
+        <div class="img-part">
+            <img src="9.png" alt="低氣壓中心">
+            <p><small>圖 9.png</small></p>
+        </div>
+    </div>
+
+    <div class="quiz-section">
+        <h2>觀念驗收</h2>
+
+        <div class="q-card" id="q1">
+            <p>1. 下列哪種天氣現象屬於「液態」的水？</p>
+            <input type="radio" name="q1" value="A"> 霜<br>
+            <input type="radio" name="q1" value="B"> 冰雹<br>
+            <input type="radio" name="q1" value="C"> 霧
+            <div class="feedback"></div>
+            <button onclick="checkQ1()" id="btn-q1" class="check-btn" disabled>檢查答案</button>
+            <button onclick="retry(1)" class="retry-btn" id="retry-1">重做本題</button>
+        </div>
+
+        <div class="q-card" id="q2">
+            <p>2. 填空：空氣中所能容納的最大水氣量會隨溫度變化，溫度愈高，容納水氣量愈____。</p>
+            答：<input type="text" id="ans-q2" placeholder="多或少">
+            <div class="feedback"></div>
+            <button onclick="checkQ2()" id="btn-q2" class="check-btn" disabled>檢查答案</button>
+            <button onclick="retry(2)" class="retry-btn" id="retry-2">重做本題</button>
+        </div>
+
+        <div class="q-card" id="q3">
+            <p>3. 臺灣冬天的基隆、宜蘭多雨，是因為處於東北季風的哪一面？</p>
+            <select id="ans-q3">
+                <option value="">--請選擇--</option>
+                <option value="A">迎風面</option>
+                <option value="B">背風面</option>
+            </select>
+            <div class="feedback"></div>
+            <button onclick="checkQ3()" id="btn-q3" class="check-btn" disabled>檢查答案</button>
+            <button onclick="retry(3)" class="retry-btn" id="retry-3">重做本題</button>
+        </div>
+
+        <div class="q-card" id="q4">
+            <p>4. 鋒面抬升形成降雨的原因是？</p>
+            <input type="radio" name="q4" value="A"> 冷暖氣團相遇，暖空氣被冷空氣抬升<br>
+            <input type="radio" name="q4" value="B"> 氣流遇到山脈被迫爬升
+            <div class="feedback"></div>
+            <button onclick="checkQ4()" id="btn-q4" class="check-btn" disabled>檢查答案</button>
+            <button onclick="retry(4)" class="retry-btn" id="retry-4">重做本題</button>
+        </div>
+    </div>
+
+    <div class="nav-footer">
+        <a href="2.html" class="btn-link prev">← 上一頁</a>
+        <a href="./4.html" id="next-page" class="btn-link next disabled">下一頁 →</a>
+    </div>
+</div>
+
+<script>
+    const solved = { q1: false, q2: false, q3: false, q4: false };
+
+    document.addEventListener('input', () => {
+        document.getElementById('btn-q1').disabled = !document.querySelector('input[name="q1"]:checked');
+        document.getElementById('btn-q2').disabled = document.getElementById('ans-q2').value.trim() === "";
+        document.getElementById('btn-q3').disabled = document.getElementById('ans-q3').value === "";
+        document.getElementById('btn-q4').disabled = !document.querySelector('input[name="q4"]:checked');
+    });
+
+    function showResult(id, isCorrect, msg) {
+        const card = document.getElementById('q' + id);
+        const fb = card.querySelector('.feedback');
+        const btn = document.getElementById('btn-q' + id);
+        const retryBtn = document.getElementById('retry-' + id);
+
+        card.className = 'q-card ' + (isCorrect ? 'correct' : 'incorrect');
+        fb.innerText = msg;
+        fb.style.display = 'block';
+        btn.disabled = true;
+
+        if (isCorrect) {
+            solved['q' + id] = true;
+            retryBtn.style.display = 'none';
+        } else {
+            retryBtn.style.display = 'inline-block';
+        }
+        checkAll();
+    }
+
+    function retry(id) {
+        const card = document.getElementById('q' + id);
+        card.className = 'q-card';
+        card.querySelector('.feedback').style.display = 'none';
+        document.getElementById('retry-' + id).style.display = 'none';
+        
+        if(id === 1 || id === 4) document.querySelectorAll(`input[name="q${id}"]`).forEach(r => r.checked = false);
+        if(id === 2) document.getElementById('ans-q2').value = "";
+        if(id === 3) document.getElementById('ans-q3').value = "";
+    }
+
+    function checkQ1() {
+        const val = document.querySelector('input[name="q1"]:checked').value;
+        val === 'C' ? showResult(1, true, "正確！霧是懸浮在空中的小水滴，屬於液態。") : showResult(1, false, "不正確。霜與冰雹是固態。");
+    }
+
+    function checkQ2() {
+        const val = document.getElementById('ans-q2').value.trim();
+        val === '多' ? showResult(2, true, "正確！溫度愈高，空氣可容納的最大水氣量愈多。") : showResult(2, false, "錯誤。");
+    }
+
+    function checkQ3() {
+        const val = document.getElementById('ans-q3').value;
+        val === 'A' ? showResult(3, true, "正確！迎風面水氣抬升凝結，故呈現溼冷。") : showResult(3, false, "錯誤。");
+    }
+
+    function checkQ4() {
+        const val = document.querySelector('input[name="q4"]:checked').value;
+        val === 'A' ? showResult(4, true, "正確！冷空氣密度大在下方，將暖空氣抬升致雨。") : showResult(4, false, "錯誤。");
+    }
+
+    function checkAll() {
+        if (Object.values(solved).every(v => v === true)) {
+            document.getElementById('next-page').classList.remove('disabled');
+        }
+    }
+</script>
+
+</body>
+</html>
