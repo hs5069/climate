@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>變化莫測的天氣 - 教學網頁</title>
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --kw-orange: #e67e22;
+            --kw-green: #27ae60;
+            --kw-purple: #8e44ad;
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --incorrect-bg: #f8d7da;
+            --incorrect-border: #dc3545;
+        }
+
+        body {
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 { text-align: center; color: var(--primary-blue); margin-bottom: 30px; }
+        h2 { border-left: 6px solid var(--primary-blue); padding-left: 15px; color: var(--primary-blue); margin-top: 30px; }
+
+        .content-layout { display: flex; gap: 30px; margin-bottom: 40px; align-items: flex-start; }
+        .text-part { flex: 2; }
+        .image-part { flex: 1; text-align: center; }
+        .image-part img { width: 100%; border-radius: 8px; border: 1px solid #ddd; }
+
+        /* 關鍵字樣式 */
+        .k-o { color: var(--kw-orange); font-weight: bold; }
+        .k-g { color: var(--kw-green); font-weight: bold; }
+        .k-p { color: var(--kw-purple); font-weight: bold; }
+
+        /* 練習題樣式 */
+        .quiz-section { border-top: 2px solid #eee; margin-top: 40px; padding-top: 20px; }
+        .q-card { margin-bottom: 20px; padding: 20px; border: 2px solid #f0f0f0; border-radius: 10px; transition: 0.3s; }
+        .correct { background-color: var(--correct-bg); border-color: var(--correct-border); }
+        .incorrect { background-color: var(--incorrect-bg); border-color: var(--incorrect-border); }
+
+        .feedback { margin-top: 10px; font-weight: bold; display: none; }
+        button { padding: 8px 18px; background: var(--primary-blue); color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .retry-btn { background: #6c757d; margin-left: 10px; display: none; }
+
+        .footer { text-align: right; margin-top: 40px; }
+        .next-btn { padding: 12px 25px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; }
+        .disabled { background: #ccc; pointer-events: none; opacity: 0.6; }
+        
+        ul, ol { padding-left: 25px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>變化莫測的天氣</h1>
+
+    <div class="content-layout">
+        <div class="text-part">
+            <h2>地球的大氣</h2>
+            <p>
+                大氣受到地球<span class="k-o">萬有引力</span>吸引，使地球外圍被一層空氣包圍，這層空氣稱為<span class="k-o">大氣層</span>。<br>
+                空氣分布並不均勻，約<span class="k-p">99％</span>的大氣集中在地表上方<span class="k-p">30公里</span>內，離地面愈高，空氣愈稀薄，氣壓也愈小。大氣壓力，簡稱氣壓，大氣科學方面常用<span class="k-p">百帕(hPa)</span>單位，1atm =76 cm Hg=1033.6 gw/cm2≒1013 hPa（百帕）。
+            </p>
+        </div>
+        <div class="image-part">
+            <img src="1.png" alt="大氣層示意圖">
+            <p><small>圖：1.png</small></p>
+        </div>
+    </div>
+
+    <h2>大氣層功能</h2>
+    <ol>
+        <li><strong><span class="k-g">保護地球</span></strong>
+            <ul>
+                <li>(1) 阻擋有害輻射：<span class="k-g">臭氧層</span>可吸收太陽中的紫外線，保護生物不受傷害。</li>
+                <li>(2) 燃燒隕石：多數隕石進入大氣層時會因摩擦生熱而燒毀，避免直接撞擊地表。</li>
+            </ul>
+        </li>
+        <li><strong><span class="k-g">調節地球溫度</span></strong>
+            <ul>
+                <li>(1) 保溫作用（<span class="k-o">溫室效應</span>）：大氣中的二氧化碳、水蒸氣等氣體可留住部分熱能，使地球不至於日夜溫差過大。</li>
+                <li>(2) 避免極端氣溫：讓地球維持適合生命生存的溫度範圍。</li>
+            </ul>
+        </li>
+        <li><strong>提供生命所需氣體</strong>
+            <ul>
+                <li>(1) 氧氣（O₂）：供動物呼吸。</li>
+                <li>(2) 二氧化碳（CO₂）：供植物行光合作用。</li>
+                <li>(3) 氮氣（N₂）：維持空氣成分穩定。</li>
+            </ul>
+        </li>
+        <li><strong><span class="k-g">傳遞聲音與燃燒條件</span></strong>
+            <ul>
+                <li>(1) 聲音需要<span class="k-o">空氣作為介質</span>才能傳播。</li>
+                <li>(2) 燃燒需要<span class="k-g">氧氣</span>，大氣層提供燃燒所需條件。</li>
+            </ul>
+        </li>
+    </ol>
+
+    <div class="quiz-section">
+        <h3>互動練習題</h3>
+        
+        <div class="q-card" id="q1">
+            <p>1. 根據文本，大氣壓力在科學上常用的單位為何？</p>
+            <input type="radio" name="q1" value="a"> 瓦特 (W)<br>
+            <input type="radio" name="q1" value="b"> 百帕 (hPa)<br>
+            <input type="radio" name="q1" value="c"> 公里 (km)
+            <div class="feedback"></div>
+            <button onclick="check(1, 'b')" id="btn1" disabled>檢查答案</button>
+            <button onclick="retry(1)" class="retry-btn" id="retry1">重做本題</button>
+        </div>
+
+        <div class="q-card" id="q2">
+            <p>2. 填空：大氣層中，約有 <input type="text" id="ans2" style="width:50px"> % 的大氣集中在 30 公里內。</p>
+            <div class="feedback"></div>
+            <button onclick="check(2, '99')" id="btn2" disabled>檢查答案</button>
+            <button onclick="retry(2)" class="retry-btn" id="retry2">重做本題</button>
+        </div>
+
+        <div class="q-card" id="q3">
+            <p>3. 大氣層能「傳遞聲音」是因為具備了什麼條件？</p>
+            <select id="ans3">
+                <option value="">--請選擇--</option>
+                <option value="right">空氣作為介質</option>
+                <option value="wrong">溫室效應</option>
+                <option value="wrong2">紫外線輻射</option>
+            </select>
+            <div class="feedback"></div>
+            <button onclick="check(3, 'right')" id="btn3" disabled>檢查答案</button>
+            <button onclick="retry(3)" class="retry-btn" id="retry3">重做本題</button>
+        </div>
+
+        <div class="q-card" id="q4">
+            <p>4. 下列哪一項是大氣層調節溫度的主要機制？</p>
+            <input type="radio" name="q4" value="a"> 燃燒隕石<br>
+            <input type="radio" name="q4" value="b"> 傳遞聲音<br>
+            <input type="radio" name="q4" value="c"> 溫室效應（保溫作用）
+            <div class="feedback"></div>
+            <button onclick="check(4, 'c')" id="btn4" disabled>檢查答案</button>
+            <button onclick="retry(4)" class="retry-btn" id="retry4">重做本題</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <a href="./1.html" id="nextPage" class="next-btn disabled">下一頁 →</a>
+    </div>
+</div>
+
+<script>
+    const status = { 1: false, 2: false, 3: false, 4: false };
+
+    // 監聽所有輸入以啟用按鈕
+    document.addEventListener('input', () => {
+        document.getElementById('btn1').disabled = !document.querySelector('input[name="q1"]:checked');
+        document.getElementById('btn2').disabled = document.getElementById('ans2').value.trim() === "";
+        document.getElementById('btn3').disabled = document.getElementById('ans3').value === "";
+        document.getElementById('btn4').disabled = !document.querySelector('input[name="q4"]:checked');
+    });
+
+    function check(id, correctVal) {
+        let userVal;
+        if (id === 1 || id === 4) userVal = document.querySelector(`input[name="q${id}"]:checked`).value;
+        else if (id === 2) userVal = document.getElementById('ans2').value.trim();
+        else userVal = document.getElementById('ans3').value;
+
+        const card = document.getElementById(`q${id}`);
+        const fb = card.querySelector('.feedback');
+        const btn = document.getElementById(`btn${id}`);
+        const retryBtn = document.getElementById(`retry${id}`);
+
+        fb.style.display = 'block';
+        btn.disabled = true;
+
+        if (userVal === correctVal) {
+            card.className = 'q-card correct';
+            fb.innerText = '正確！';
+            status[id] = true;
+            retryBtn.style.display = 'none';
+        } else {
+            card.className = 'q-card incorrect';
+            fb.innerText = '錯誤，請再試一次。';
+            retryBtn.style.display = 'inline-block';
+        }
+        
+        if (Object.values(status).every(v => v === true)) {
+            document.getElementById('nextPage').classList.remove('disabled');
+        }
+    }
+
+    function retry(id) {
+        const card = document.getElementById(`q${id}`);
+        card.className = 'q-card';
+        card.querySelector('.feedback').style.display = 'none';
+        document.getElementById(`retry${id}`).style.display = 'none';
+        
+        if (id === 1 || id === 4) document.querySelectorAll(`input[name="q${id}"]`).forEach(el => el.checked = false);
+        else if (id === 2) document.getElementById('ans2').value = '';
+        else document.getElementById('ans3').selectedIndex = 0;
+    }
+</script>
+
+</body>
+</html>
